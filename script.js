@@ -40,15 +40,15 @@ function timer() {
         videoElement.play();
         videoElement.muted = false;
         videoElement.addEventListener('play', () => {
-          infoText.innerText = "🥳 Wish you a very Happy birthday 🥳"
+          infoText.innerText = "🥳 Wish you a very Happy birthday 🥳 code: 915"
         });
         
         videoElement.addEventListener('pause', () => {
-          infoText.innerText = "👇 click on the video 👇"
+          infoText.innerText = "👇 click on the video 👇 code: 915"
         });
         
         videoElement.addEventListener('ended', () => {
-          infoText.innerText = "🙏 God Bless You 💫"
+          infoText.innerText = "🙏 God Bless You 💫 code: 915"
         });
       }, 2000); // Adjust delay as needed
       return;
