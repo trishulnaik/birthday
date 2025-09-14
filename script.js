@@ -8,7 +8,11 @@ function timer() {
       clearInterval(intervalId);
       // document.getElementById('safeTimerDisplay').innerHTML = 'Timer expired';
       const pageTitle = document.getElementById("pageTitle");
-      pageTitle.innerText = "Happy Birthday \n 🎂 Potti 🎂";
+      pageTitle.innerText = "Happy Birthday \n 🎂 Pottieee 🎂";
+      const birthdayMessage = document.getElementById("birthday-message");
+      birthdayMessage.innerText = "I know this is unexpected, and things between us have changed drastically. While I cherish the memories of our adventures together, I understand and respect your decision. I truly wish you all the happiness and success life has to offer. May your journey be filled with joy, love, and fulfillment. \n Goodbye 🦋✨🧿🧿🧿"
+      const dogGIF = document.getElementById('dog-gif');
+      dogGIF.style.display = "none";
       const elementToRemove = document.getElementById("guessInfo");
       elementToRemove.remove();
       const elementToRemove2 = document.getElementById("safeTimerDisplay");
