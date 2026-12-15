@@ -5,58 +5,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hello</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Oswald:wght@200..700&family=Caveat:wght@400..700&family=Ga+Maamli&display=swap" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Oswald:wght@200..700&family=Caveat:wght@400..700&family=Ga+Maamli&display=swap");
-  </style>
 </head>
 
 <body>
-  <header>
-    <h1 class="oswald-regular" id="pageTitle">Thank you for visiting me!</h1>
-  </header>
-  <main>
-    <div id="safeTimerDisplay"></div>
-    <div id="guessInfo">
-      <p class="ga-maamli-regular">
-        🕵🏻‍♀️ A specific day holds a secret. Unravel it 💌
-      </p>
-      <p class="ga-maamli-regular">⏱️ Time is ticking ⌛</p>
-      <p class="ga-maamli-regular">🧘🏻‍♀️ Patience is key 🔑</p>
-    </div>
-    <div id="info" class="ga-maamli-regular"></div>
-    <div id="videoPlaceHolder"></div>
-    <!-- <div id="video-container"></div> -->
-    <h2 class="great-vibes">🕊️ Message 🕊️</h2>
-    <div id="image-container"></div>
-    <p class="caveat-regular" id="birthday-message">
-      This isn't just a day that's near,
-      It's one I hold so warm and dear.
-      Not for balloons or wrapping bright,
-      But for 🦋 in birthday light.
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+  <div id="petals" aria-hidden="true"></div>
 
-      I built this page with codes and care,
-      A tiny way my thoughts to share.
-      So count the days and watch this space,
-      A birthday smile is taking place.
-    </p>
-    <div class="giphy-container" id="dog-gif">
-      <div class="giphy-wrapper">
-        <iframe src="https://giphy.com/embed/bKqtxkyPXJv8I" 
-                width="100%" 
-                height="100%" 
-                frameBorder="0" 
-                class="giphy-embed" 
-                allowFullScreen>
-        </iframe>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">a little page, made with care</p>
+      <h1 class="title oswald-regular" id="pageTitle">Thank you for visiting me!</h1>
+      <div class="flourish" aria-hidden="true"><span></span>🕊️<span></span></div>
+    </header>
+
+    <!-- Countdown -->
+    <section id="safeTimerDisplay" class="countdown" aria-live="polite" aria-label="Countdown">
+      <div class="unit"><span class="num" id="cd-days">--</span><span class="lbl">Days</span></div>
+      <div class="unit"><span class="num" id="cd-hours">--</span><span class="lbl">Hours</span></div>
+      <div class="unit"><span class="num" id="cd-mins">--</span><span class="lbl">Minutes</span></div>
+      <div class="unit"><span class="num" id="cd-secs">--</span><span class="lbl">Seconds</span></div>
+    </section>
+
+    <!-- Hints -->
+    <section id="guessInfo" class="hints">
+      <div class="hint">
+        <span class="hint-icon">🕵🏻‍♀️</span>
+        <p>A specific day holds a secret. Unravel it 💌</p>
       </div>
-      <p class="giphy-attribution caveat-regular" >
-        <a href="https://giphy.com/gifs/cheeks-shibas-bKqtxkyPXJv8I" target="_blank" rel="noopener noreferrer">
-          via GIPHY
-        </a>
-      </p>
-    </div>
+      <div class="hint">
+        <span class="hint-icon">⏱️</span>
+        <p>Time is ticking ⌛</p>
+      </div>
+      <div class="hint">
+        <span class="hint-icon">🧘🏻‍♀️</span>
+        <p>Patience is key 🔑</p>
+      </div>
+    </section>
+
+    <!-- Revealed on the day -->
+    <div id="info" class="info-pill" hidden></div>
+    <div id="videoPlaceHolder"></div>
+
+    <!-- Message -->
+    <section class="card message-card">
+      <h2 class="great-vibes">Message</h2>
+      <div id="image-container"></div>
+      <p class="caveat-regular" id="birthday-message">This isn't just a day that's near,
+It's one I hold so warm and dear.
+Not for balloons or wrapping bright,
+But for 🕊️ in birthday light.
+
+I built this page with codes and care,
+A tiny way my thoughts to share.
+So count the days and watch this space,
+A birthday smile is taking place.</p>
+    </section>
+
+    <!-- GIF -->
+    <figure class="polaroid" id="dog-gif">
+      <div class="giphy-wrapper">
+        <iframe src="https://giphy.com/embed/bKqtxkyPXJv8I" class="giphy-embed" frameborder="0" allowfullscreen
+          title="Shiba dog GIF"></iframe>
+      </div>
+      <figcaption class="caveat-regular">
+        <a href="https://giphy.com/gifs/cheeks-shibas-bKqtxkyPXJv8I" target="_blank" rel="noopener noreferrer">via
+          GIPHY</a>
+      </figcaption>
+    </figure>
+
+    <footer class="footer caveat-regular">made with 💗 and a little code</footer>
   </main>
+
   <script src="script.js"></script>
 </body>
 

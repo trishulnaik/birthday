@@ -1,75 +1,126 @@
-function timer() {
-  const targetDate = new Date("September 15, 2025 00:00:00"); // Replace with your target date
-  const intervalId = setInterval(() => {
-    const now = new Date();
-    const differenceInMilliseconds = targetDate - now;
+const targetDate = new Date("December 21, 2026 00:00:00"); // Replace with your target date
+const CODE = "915";
 
-    if (differenceInMilliseconds <= 0) {
-      clearInterval(intervalId);
-      // document.getElementById('safeTimerDisplay').innerHTML = 'Timer expired';
-      const pageTitle = document.getElementById("pageTitle");
-      pageTitle.innerText = "Happy Birthday \n 🎂 Pottieee 🎂";
-      const birthdayMessage = document.getElementById("birthday-message");
-      birthdayMessage.innerText = "I know this is unexpected, and things between us have changed drastically. While I cherish the memories of our adventures together, I understand and respect your decision. I truly wish you all the happiness and success life has to offer. May your journey be filled with joy, love, and fulfillment. \n Goodbye 🦋✨🧿🧿🧿"
-      const dogGIF = document.getElementById('dog-gif');
-      dogGIF.style.display = "none";
-      const elementToRemove = document.getElementById("guessInfo");
-      elementToRemove.remove();
-      const elementToRemove2 = document.getElementById("safeTimerDisplay");
-      elementToRemove2.remove();
-      const infoText = document.getElementById("info");
-      infoText.innerText = "👇click on the video👇"
-      const imageContainer = document.getElementById("image-container");
-      const image = document.createElement("img");
-      image.src = "image.webp"; // Replace with your image path
-      image.alt = "Description of your image";
-
-      // Make the image responsive
-      image.style.width = "100%";
-      image.style.height = "auto";
-
-      imageContainer.appendChild(image);
-      // Add video element
-      const videoContainer = document.createElement("div");
-      videoContainer.id = "video-container";
-      document.getElementById("videoPlaceHolder").append(videoContainer);
-      const videoElement = document.createElement("video");
-      videoElement.setAttribute("src", "video.mp4"); // Replace with your video source
-      videoElement.setAttribute("controls", true);
-      videoElement.muted = true; // Might increase chances of autoplay
-      document.getElementById("video-container").appendChild(videoElement);
-
-      // Attempt autoplay after a delay
-      setTimeout(() => {
-        videoElement.play();
-        videoElement.muted = false;
-        videoElement.addEventListener('play', () => {
-          infoText.innerText = "🥳 Wish you a very Happy birthday 🥳 code: 915"
-        });
-        
-        videoElement.addEventListener('pause', () => {
-          infoText.innerText = "👇 click on the video 👇 code: 915"
-        });
-        
-        videoElement.addEventListener('ended', () => {
-          infoText.innerText = "🙏 God Bless You 💫 code: 915"
-        });
-      }, 2000); // Adjust delay as needed
-      return;
-    }
-
-    let seconds = Math.floor(differenceInMilliseconds / 1000);
-    const minutes = Math.floor(seconds / 60);
-    const hours = Math.floor(minutes / 60);
-    const days = Math.floor(hours / 24);
-
-    const displaySeconds = seconds % 60;
-    const displayMinutes = minutes % 60;
-    const displayHours = hours % 24;
-
-    const formattedTime = `${days}Days ${displayHours}Hrs <br> ${displayMinutes}Mins ${displaySeconds}Sec`;
-    document.getElementById("safeTimerDisplay").innerHTML = formattedTime;
-  }, 1000);
+/* ---------- Floating petals ---------- */
+function startPetals() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const container = document.getElementById("petals");
+  const symbols = ["🌸", "🕊️", "✨", "💮", "🤍"];
+  const count = window.innerWidth < 640 ? 8 : 14;
+  for (let i = 0; i < count; i++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.textContent = symbols[i % symbols.length];
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = 12 + Math.random() * 14 + "px";
+    petal.style.animationDuration = 14 + Math.random() * 14 + "s";
+    petal.style.animationDelay = -Math.random() * 20 + "s";
+    container.appendChild(petal);
+  }
 }
 
-timer();
+/* ---------- Countdown ---------- */
+const pad = (n) => String(n).padStart(2, "0");
+
+function setUnit(id, value) {
+  const el = document.getElementById(id);
+  if (el.textContent === value) return;
+  el.textContent = value;
+  el.classList.remove("tick");
+  void el.offsetWidth; // restart animation
+  el.classList.add("tick");
+}
+
+function updateCountdown() {
+  const diff = targetDate - new Date();
+  if (diff <= 0) return false;
+
+  const totalSeconds = Math.floor(diff / 1000);
+  setUnit("cd-days", String(Math.floor(totalSeconds / 86400)));
+  setUnit("cd-hours", pad(Math.floor(totalSeconds / 3600) % 24));
+  setUnit("cd-mins", pad(Math.floor(totalSeconds / 60) % 60));
+  setUnit("cd-secs", pad(totalSeconds % 60));
+  return true;
+}
+
+/* ---------- Reveal ---------- */
+function reveal() {
+  const pageTitle = document.getElementById("pageTitle");
+  pageTitle.innerHTML =
+    '<span class="grad">Happy Birthday</span><br><span class="emoji">🎂</span> <span class="grad">Pottieee</span> <span class="emoji">🎂</span>';
+  pageTitle.classList.add("revealed");
+
+  document.getElementById("birthday-message").innerText =
+    "I know this is unexpected, and things between us have changed drastically. While I cherish the memories of our adventures together, I understand and respect your decision. I truly wish you all the happiness and success life has to offer. May your journey be filled with joy, love, and fulfillment. \n Goodbye 🦋✨🧿🧿🧿";
+
+  document.getElementById("dog-gif").remove();
+  document.getElementById("guessInfo").remove();
+  document.getElementById("safeTimerDisplay").remove();
+  document.querySelector(".eyebrow").textContent = "today is the day";
+
+  const infoText = document.getElementById("info");
+  infoText.hidden = false;
+  infoText.innerText = `👇 click on the video 👇 code: ${CODE}`;
+
+  // Image
+  const image = document.createElement("img");
+  image.src = "image.webp";
+  image.alt = "A special memory";
+  image.loading = "lazy";
+  document.getElementById("image-container").appendChild(image);
+
+  // Video
+  const videoContainer = document.createElement("div");
+  videoContainer.id = "video-container";
+
+  const video = document.createElement("video");
+  video.src = "video.mp4";
+  video.controls = true;
+  video.playsInline = true;
+  video.muted = true; // browsers only allow muted autoplay
+  videoContainer.appendChild(video);
+
+  const soundBtn = document.createElement("button");
+  soundBtn.className = "sound-btn";
+  soundBtn.type = "button";
+  soundBtn.textContent = "🔊 Tap for sound";
+  soundBtn.addEventListener("click", () => {
+    video.muted = false;
+    video.play();
+    soundBtn.remove();
+  });
+  videoContainer.appendChild(soundBtn);
+
+  video.addEventListener("volumechange", () => {
+    if (!video.muted) soundBtn.remove();
+  });
+  video.addEventListener("play", () => {
+    infoText.innerText = `🥳 Wish you a very Happy birthday 🥳 code: ${CODE}`;
+  });
+  video.addEventListener("pause", () => {
+    if (!video.ended) infoText.innerText = `👇 click on the video 👇 code: ${CODE}`;
+  });
+  video.addEventListener("ended", () => {
+    infoText.innerText = `🙏 God Bless You 💫 code: ${CODE}`;
+  });
+
+  document.getElementById("videoPlaceHolder").appendChild(videoContainer);
+
+  setTimeout(() => {
+    video.play().catch(() => {});
+  }, 2000);
+}
+
+/* ---------- Start ---------- */
+startPetals();
+
+if (updateCountdown()) {
+  const intervalId = setInterval(() => {
+    if (!updateCountdown()) {
+      clearInterval(intervalId);
+      reveal();
+    }
+  }, 1000);
+} else {
+  reveal();
+}
