@@ -1,5 +1,4 @@
 const targetDate = new Date("December 21, 2026 00:00:00"); // Replace with your target date
-const CODE = "915";
 
 /* ---------- Floating petals ---------- */
 function startPetals() {
@@ -47,11 +46,13 @@ function updateCountdown() {
 function reveal() {
   const pageTitle = document.getElementById("pageTitle");
   pageTitle.innerHTML =
-    '<span class="grad">Happy Birthday</span><br><span class="emoji">🎂</span> <span class="grad">Pottieee</span> <span class="emoji">🎂</span>';
+    '<span class="grad">Happy Birthday</span><br><span class="emoji">🎂</span> <span class="grad">Chichi</span> <span class="emoji">🎂</span>';
   pageTitle.classList.add("revealed");
 
   document.getElementById("birthday-message").innerText =
-    "I know this is unexpected, and things between us have changed drastically. While I cherish the memories of our adventures together, I understand and respect your decision. I truly wish you all the happiness and success life has to offer. May your journey be filled with joy, love, and fulfillment. \n Goodbye 🦋✨🧿🧿🧿";
+    "I honestly don't know what the right words are, so I'll keep it simple: I really like spending time with you. The conversations, the silly moments, even the ordinary days all feel a little brighter with you in them.\n\n" +
+    "It's your birthday, and all I want is for you to keep smiling. Whatever the future holds, wherever life takes us, I hope that smile never leaves your face. You deserve every bit of happiness that comes your way.\n\n" +
+    "Have the most wonderful day 🕊️✨🧿";
 
   document.getElementById("dog-gif").remove();
   document.getElementById("guessInfo").remove();
@@ -60,7 +61,7 @@ function reveal() {
 
   const infoText = document.getElementById("info");
   infoText.hidden = false;
-  infoText.innerText = `👇 click on the video 👇 code: ${CODE}`;
+  infoText.innerText = `👇 click on the video 👇`;
 
   // Image
   const image = document.createElement("img");
@@ -95,13 +96,13 @@ function reveal() {
     if (!video.muted) soundBtn.remove();
   });
   video.addEventListener("play", () => {
-    infoText.innerText = `🥳 Wish you a very Happy birthday 🥳 code: ${CODE}`;
+    infoText.innerText = `🥳 Wish you a very Happy birthday 🥳`;
   });
   video.addEventListener("pause", () => {
-    if (!video.ended) infoText.innerText = `👇 click on the video 👇 code: ${CODE}`;
+    if (!video.ended) infoText.innerText = `👇 click on the video 👇`;
   });
   video.addEventListener("ended", () => {
-    infoText.innerText = `🙏 God Bless You 💫 code: ${CODE}`;
+    infoText.innerText = `🙏 God Bless You 💫`;
   });
 
   document.getElementById("videoPlaceHolder").appendChild(videoContainer);
